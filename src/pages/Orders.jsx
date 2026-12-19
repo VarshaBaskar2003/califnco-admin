@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { collection, doc, onSnapshot, orderBy, query, updateDoc } from "firebase/firestore";
 import { db } from "../firebase";
+import Icon from "../components/Icon.jsx";
 
 const STATUSES = ["placed", "confirmed", "shipped", "delivered", "cancelled"];
 
@@ -49,9 +50,21 @@ export default function Orders() {
       </header>
 
       <div className="stats">
-        <p><b>{orders.length}</b> orders</p>
-        <p><b>{open}</b> waiting for confirmation</p>
-        <p><b>₹{revenue.toLocaleString("en-IN")}</b> revenue</p>
+        <article className="stat-card">
+          <div className="stat-card-head"><span className="stat-icon orders"><Icon name="orders" /></span><span className="stat-label">ALL ORDERS</span></div>
+          <strong className="stat-value">{orders.length}</strong>
+          <p>Total orders received</p>
+        </article>
+        <article className="stat-card">
+          <div className="stat-card-head"><span className="stat-icon waiting"><Icon name="clock" /></span><span className="stat-label">NEEDS ATTENTION</span></div>
+          <strong className="stat-value">{open}</strong>
+          <p>Waiting for confirmation</p>
+        </article>
+        <article className="stat-card">
+          <div className="stat-card-head"><span className="stat-icon revenue"><Icon name="revenue" /></span><span className="stat-label">TOTAL REVENUE</span></div>
+          <strong className="stat-value">₹{revenue.toLocaleString("en-IN")}</strong>
+          <p>Excluding cancelled orders</p>
+        </article>
       </div>
 
       {orders.length === 0 ? (
